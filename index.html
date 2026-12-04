@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05050f">
+  <title>GamePortal</title>
+  <link rel="shortcut icon" href="gameportal.png" type="image/x-icon">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Orbitron:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  
+</head>
+
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ HOME ══ -->
+  <div class="screen active" id="screen-home">
+    <div class="home-wrap">
+      <div class="home-header">
+        <span class="logo-text">GAMEPORTAL</span>
+        <span class="home-badge">⚡ BETA</span>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-level-badge" id="home-lvl-badge">NÍV 1</div>
+        <div class="xp-info">
+          <div class="xp-label">Experiência acumulada</div>
+          <div class="xp-track">
+            <div class="xp-fill" id="home-xp-fill" style="width:0%"></div>
+          </div>
+          <div class="xp-nums" id="home-xp-nums">0 / 100 XP</div>
+        </div>
+      </div>
+      <div class="hero-section">
+        <h1>Desenvolva<br>a sua Mente</h1>
+        <p>Quizzes, jogos e desafios para expandir o teu conhecimento</p>
+      </div>
+      <div class="section-label">Categorias</div>
+      <div class="category-grid">
+        <div class="cat-card quiz" onclick="openQuiz('geral')">
+          <div class="cat-icon">🧠</div>
+          <div class="cat-name">Quiz Geral</div>
+          <div class="cat-count">10 Perguntas</div>
+        </div>
+        <div class="cat-card math" onclick="showScreen('screen-math');initMath()">
+          <div class="cat-icon">🔢</div>
+          <div class="cat-name">Matemática</div>
+          <div class="cat-count">Mental Math</div>
+        </div>
+        <div class="cat-card word" onclick="showScreen('screen-caca');initCaca()">
+          <div class="cat-icon">🔤</div>
+          <div class="cat-name">Caça-Palavras</div>
+          <div class="cat-count">Tecnologia · Angola</div>
+        </div>
+        <div class="cat-card typing" onclick="showScreen('screen-digitar');initDigitar()">
+          <div class="cat-icon">⌨️</div>
+          <div class="cat-name">Digitar</div>
+          <div class="cat-count">Velocidade</div>
+        </div>
+      </div>
+      <a href="baixar.html">
+        <div class="cat-card quiz">
+          <div class="cat-icon">📁</div>
+          <div class="cat-name">Baixe aqui o seu APK</div>
+          <div class="cat-count">So para Android</div>
+        </div>
+      </a>
+      <div class="nav-spacer"></div>
+    </div>
+  </div>
+
+  <!-- ══ JOGOS ══ -->
+  <div class="screen" id="screen-jogos">
+    <div class="jogos-wrap">
+      <div class="jogos-header">🎮 TODOS OS JOGOS</div>
+      <div class="game-card" onclick="openQuiz('geral')">
+        <div class="game-card-icon" style="background:rgba(255,152,0,.15)">🧠</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Quiz de Conhecimento</div>
+          <div class="game-card-desc">Responde a 10 perguntas de cultura geral</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="openQuiz('astronomia')">
+        <div class="game-card-icon" style="background:rgba(0,110,255,.15)">🌌</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Quiz de Astronomia</div>
+          <div class="game-card-desc">Responde a 6 perguntas de astronomia</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="openQuiz('natureza')">
+        <div class="game-card-icon" style="background:rgba(60,255,0,.15)">🌿</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Quiz de Natureza</div>
+          <div class="game-card-desc">Responde a 4 perguntas de Natureza</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="openQuiz('tecnologia')">
+        <div class="game-card-icon" style="background:rgba(89,0,255,.15)">💻</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Quiz de Tecnologia</div>
+          <div class="game-card-desc">Responde a 6 perguntas de tecnologia</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="openQuiz('matematica')">
+        <div class="game-card-icon" style="background:rgba(255,152,0,.15)">🔢</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Quiz de Matemática</div>
+          <div class="game-card-desc">Responde a 5 perguntas de Matemática</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="showScreen('screen-math');initMath()">
+        <div class="game-card-icon" style="background:rgba(255,215,64,.15)">➕</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Calculadora Humana</div>
+          <div class="game-card-desc">Resolve operações em 30 segundos</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="showScreen('screen-caca');initCaca()">
+        <div class="game-card-icon" style="background:rgba(105,240,174,.15)">🔤</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Caça-Palavras</div>
+          <div class="game-card-desc">Encontra palavras ocultas na grelha</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="game-card" onclick="showScreen('screen-digitar');initDigitar()">
+        <div class="game-card-icon" style="background:rgba(255,64,129,.15)">⌨️</div>
+        <div class="game-card-info">
+          <div class="game-card-name">Digitar Palavras</div>
+          <div class="game-card-desc">Escreve palavras antes que cheguem ao chão</div>
+        </div>
+        <div class="game-card-arrow">›</div>
+      </div>
+      <div class="nav-spacer"></div>
+    </div>
+  </div>
+
+  <!-- ══ INFO ══ -->
+  <div class="screen" id="screen-info">
+    <div class="info-wrap">
+      <div class="jogos-header">📍 INFORMAÇÕES</div>
+      <div class="info-stat-row">
+        <div class="info-stat">
+          <div class="num" id="stat-xp">0</div>
+          <div class="lbl">XP Total</div>
+        </div>
+        <div class="info-stat">
+          <div class="num" id="stat-level">1</div>
+          <div class="lbl">Nível</div>
+        </div>
+        <div class="info-stat">
+          <div class="num" id="stat-games">0</div>
+          <div class="lbl">Partidas</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>🎮 Sobre o GamePortal</h3>
+        <p>Uma plataforma de jogos educativos para treinar a mente e expandir o conhecimento. Disponível em modo
+          offline.</p>
+      </div>
+      <div class="info-card">
+        <h3>📚 Jogos Disponíveis</h3>
+        <p><strong style="color:var(--cyan)">Quiz Geral</strong> — 10 perguntas variadas.<br><br><strong
+            style="color:var(--gold)">Calculadora Humana</strong> — Resolve operações em 30s.<br><br><strong
+            style="color:var(--green)">Caça-Palavras</strong> — Encontra palavras na grelha.<br><br><strong
+            style="color:var(--pink)">Digitar Palavras</strong> — Treina velocidade de digitação.</p>
+      </div>
+      <div class="info-card">
+        <h3>🏆 Sistema de XP</h3>
+        <p>Ganha XP ao jogar e responder corretamente. Acumula pontos para subir de nível!</p>
+      </div>
+      <div class="info-card">
+        <h3>🏫 CFTU · Uíge · Angola</h3>
+        <p>GamePortal Beta — Versão 1.0</p>
+        <span>Criado por:</span>
+        <p>Eduardo Paixão</p>
+        <p>Jeremias dos Santos</p>
+        <p>Leopoldino Luis</p>
+        <p>Nicolau Marcos José</p>
+        <span>Com o auxilio de:</span>
+        <p>Sofia Mancutima</p>
+        <p>Damião Lázaro</p>
+        <p>© GamePortal | Todos direitos reservados</p>
+      </div>
+      <div class="nav-spacer"></div>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ ══ -->
+  <div class="screen" id="screen-quiz">
+    <div class="game-top-bar">
+      <div class="back-btn" onclick="goBack()">‹</div>
+      <div class="game-title-bar" id="quiz-title-bar">QUIZ</div>
+    </div>
+    <div class="quiz-outer">
+      <div class="quiz-container">
+        <h1 id="quiz-h1">Quiz</h1>
+        <hr>
+        <h2 id="q-question">A carregar pergunta...</h2>
+        <div id="answer-buttons" class="btn-grid"></div>
+        <div class="controls">
+          <button id="next-btn" class="next-btn hide">Próximo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MENTAL MATH ══ -->
+  <div class="screen" id="screen-math">
+    <div class="game-top-bar">
+      <div class="back-btn" onclick="stopMath();goBack()">‹</div>
+      <div class="game-title-bar">CALCULADORA HUMANA</div>
+    </div>
+    <div class="math-body">
+      <div class="math-card">
+        <div class="mm-stats">
+          <span>SCORE: <span id="mm-score">0</span></span>
+          <span>TEMPO: <span id="mm-timer">30</span>s</span>
+        </div>
+        <div id="mm-question">0 + 0</div>
+        <input type="number" id="mm-answer" placeholder="?" autocomplete="off" inputmode="numeric">
+        <div id="mm-feedback"></div>
+        <button class="mm-restart" id="mm-restart-btn" onclick="initMath()">JOGAR NOVAMENTE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CAÇA-PALAVRAS ══ -->
+  <div class="screen" id="screen-caca">
+    <div class="game-top-bar" style="flex-shrink:0">
+      <div class="back-btn" onclick="stopCaca();goBack()">‹</div>
+      <div class="game-title-bar">CAÇA-PALAVRAS</div>
+    </div>
+    <div class="caca-body">
+      <div id="caca-timer" class="timer-badge">TEMPO: 00:00</div>
+      <div id="caca-grid" class="caca-grid"></div>
+      <div class="word-list-box">
+        <h3>Palavras para encontrar:</h3>
+        <ul id="caca-words-ul"></ul>
+      </div>
+      <button class="btn-reiniciar" onclick="initCaca()">Reiniciar</button>
+    </div>
+    <div id="caca-modal" class="caca-modal">
+      <div class="caca-modal-content">
+        <div style="font-size:2.5rem" id="caca-modal-emoji">🎉</div>
+        <h2 id="caca-modal-title">Parabéns!</h2>
+        <p id="caca-modal-text"></p>
+        <button class="btn-caca-restart"
+          onclick="document.getElementById('caca-modal').classList.remove('open');initCaca()">Jogar Novamente</button>
+        <button class="btn-caca-restart"
+          style="background:rgba(255,82,82,.15);border:1px solid var(--red);color:var(--red)"
+          onclick="document.getElementById('caca-modal').classList.remove('open');goBack()">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DIGITAR ══ -->
+  <div class="screen" id="screen-digitar">
+
+    <!-- HUD topo -->
+    <div class="dig-hud">
+      <div class="hud-item">
+        <span class="hud-label">Nível</span>
+        <span class="hud-value" id="dig-level" style="color:var(--violet)">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="dig-score" style="color:var(--cyan)">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Palavras</span>
+        <span class="hud-value" id="dig-words" style="color:var(--gold)">0/6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Vel.</span>
+        <span class="hud-value" id="dig-speed" style="color:var(--pink)">1.0x</span>
+      </div>
+      <div class="hud-sair" onclick="stopDigitar();goBack()">
+        <span class="hud-sair-ico">✕</span>
+        <span class="hud-sair-label">Sair</span>
+      </div>
+    </div>
+
+    <!-- Canvas das palavras -->
+    <div id="dig-canvas"></div>
+
+    <!-- Linha do chão -->
+    <div class="ground-line"></div>
+
+    <!-- Barra de progresso do nível -->
+    <div class="level-bar-container">
+      <div id="dig-level-bar" style="width:0%"></div>
+    </div>
+
+    <!-- ★ INPUT PARA CELULAR ★ -->
+    <div id="dig-input-wrap">
+      <span id="dig-keyboard-hint">⌨️</span>
+      <input type="text" id="dig-mobile-input" placeholder="Toca aqui para digitar..." autocomplete="off"
+        autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+    </div>
+
+    <!-- Modal Level Up -->
+    <div id="dig-levelup-modal">
+      <div class="lu-badge">FASE CONCLUÍDA</div>
+      <div class="lu-title" id="lu-level-text">NÍVEL 2</div>
+      <div class="lu-sub" id="lu-speed-text">Velocidade aumentada</div>
+      <div class="lu-bar-wrap">
+        <div id="dig-countdown-bar"></div>
+      </div>
+    </div>
+
+    <!-- Modal Game Over -->
+    <div id="dig-gameover-modal">
+      <div class="go-title">GAME OVER</div>
+      <div class="go-score" id="go-score-text"></div>
+      <div class="go-level" id="go-level-text"></div>
+      <button class="btn-restart" onclick="initDigitar()">RECOMEÇAR</button>
+      <button class="btn-sair-go" onclick="stopDigitar();goBack()">SAIR</button>
+    </div>
+
+  </div>
+
+  <!-- ══ BOTTOM NAV ══ -->
+  <nav id="bottom-nav">
+    <a onclick="navTo('screen-home')">
+      <button class="nav-btn ativo" id="nav-home">
+        <span class="ico">🏠</span><span>Início</span>
+      </button>
+    </a>
+    <a onclick="navTo('screen-jogos')">
+      <button class="nav-btn" id="nav-jogos">
+        <span class="ico">🎮</span><span>Jogos</span>
+      </button>
+    </a>
+    <a onclick="navTo('screen-info')">
+      <button class="nav-btn" id="nav-info">
+        <span class="ico">📍</span><span>Info</span>
+      </button>
+    </a>
+  </nav>
+
+  <script>
+    /* ── STARS ── */
+    (function () {
+      const c = document.getElementById('stars');
+      for (let i = 0; i < 80; i++) {
+        const s = document.createElement('div'); s.className = 'star';
+        s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${Math.random() * 2 + 1}px;height:${Math.random() * 2 + 1}px;--d:${Math.random() * 3 + 2}s;opacity:.3;animation-delay:${Math.random() * 4}s;`;
+        c.appendChild(s);
+      }
+    })();
+
+    /* ── XP ── */
+    function getState() { try { return JSON.parse(localStorage.getItem('gp_state')) || { xp: 0, level: 1, games: 0 }; } catch (e) { return { xp: 0, level: 1, games: 0 }; } }
+    function saveState(st) { localStorage.setItem('gp_state', JSON.stringify(st)); }
+    function addXP(amount) {
+      const st = getState(); st.xp += amount; st.games++;
+      const needed = st.level * 100;
+      if (st.xp >= needed) { st.level++; st.xp -= needed; showToast('🎉 NÍVEL ' + st.level + ' DESBLOQUEADO!'); }
+      saveState(st); renderXPBar();
+    }
+    function renderXPBar() {
+      const st = getState(); const needed = st.level * 100;
+      const pct = Math.min((st.xp / needed) * 100, 100);
+      const fill = document.getElementById('home-xp-fill');
+      const nums = document.getElementById('home-xp-nums');
+      const badge = document.getElementById('home-lvl-badge');
+      if (fill) fill.style.width = pct + '%';
+      if (nums) nums.textContent = st.xp + ' / ' + needed + ' XP';
+      if (badge) badge.textContent = 'NÍV ' + st.level;
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    renderXPBar();
+
+    /* ── ROUTER ── */
+    const NAV_SCREENS = ['screen-home', 'screen-jogos', 'screen-info'];
+    let prevNavScreen = 'screen-home';
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      const isNav = NAV_SCREENS.includes(id);
+      document.getElementById('bottom-nav').style.display = isNav ? 'flex' : 'none';
+      if (isNav) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
+        const map = { 'screen-home': 'nav-home', 'screen-jogos': 'nav-jogos', 'screen-info': 'nav-info' };
+        if (map[id]) document.getElementById(map[id]).classList.add('ativo');
+        prevNavScreen = id;
+        if (id === 'screen-info') {
+          const st = getState();
+          document.getElementById('stat-xp').textContent = st.xp;
+          document.getElementById('stat-level').textContent = st.level;
+          document.getElementById('stat-games').textContent = st.games;
+        }
+      }
+    }
+    function navTo(id) { showScreen(id); }
+    function goBack() { showScreen(prevNavScreen); }
+
+    /* ── QUIZ DATA ── */
+    const QUIZ_DATA = {
+      geral: {
+        title: 'Desafio de Conhecimento Geral', q: [
+          { q: 'Em que continente se localiza o México?', a: [{ t: 'Africa', c: false }, { t: 'America do Norte', c: true }, { t: 'Asia', c: false }, { t: 'Oceania', c: false }] },
+          { q: 'Qual é o maior oceano do mundo?', a: [{ t: 'Atlântico', c: false }, { t: 'Pacífico', c: true }, { t: 'Índico', c: false }, { t: 'Antártico', c: false }] },
+          { q: 'Qual é o país onde se localiza a NASA?', a: [{ t: 'Africa do Sul', c: false }, { t: 'China', c: false }, { t: 'Canada', c: false }, { t: 'Estados Unidos', c: true }] },
+          { q: 'Quantos anos de independência tem Angola?', a: [{ t: '50', c: true }, { t: '55', c: false }, { t: '62', c: false }, { t: '52', c: false }] },
+          { q: 'O que é o futebol?', a: [{ t: 'Desporto com os pés', c: true }, { t: 'Desporto com os braços', c: false }, { t: 'Desporto com um taco', c: false }, { t: 'Corrida de mota', c: false }] },
+          { q: 'Em que país se localiza Veracruz?', a: [{ t: 'México', c: false }, { t: 'Canadá', c: false }, { t: 'Venezuela', c: true }, { t: 'Cuba', c: false }] },
+          { q: 'Qual é o país mais grande do mundo?', a: [{ t: 'Rússia', c: true }, { t: 'EUA', c: false }, { t: 'China', c: false }, { t: 'Austrália', c: false }] },
+          { q: 'Qual é a cidade mais populosa do mundo?', a: [{ t: 'Tóquio', c: true }, { t: 'Sidney', c: false }, { t: 'Dubai', c: false }, { t: 'Pequim', c: false }] },
+          { q: 'Qual é o animal mais rápido do mundo?', a: [{ t: 'Leão', c: false }, { t: 'Guepardo', c: true }, { t: 'Cavalo', c: false }, { t: 'Águia', c: false }] },
+          { q: 'Qual é o planeta mais próximo do Sol?', a: [{ t: 'Vénus', c: false }, { t: 'Terra', c: false }, { t: 'Mercúrio', c: true }, { t: 'Marte', c: false }] }
+        ]
+      },
+      astronomia: {
+        title: 'Desafio de Astronomia', q: [
+          { q: 'Quantos planetas tem o sistema solar?', a: [{ t: '7 planetas', c: false }, { t: '12 planetas', c: false }, { t: '6 planetas', c: false }, { t: '8 planetas', c: true }] },
+          { q: 'Qual é o planeta mais grande?', a: [{ t: 'Júpiter', c: true }, { t: 'Terra', c: false }, { t: 'Marte', c: false }, { t: 'Vénus', c: false }] },
+          { q: 'Qual é o planeta mais pequeno?', a: [{ t: 'Júpiter', c: false }, { t: 'Vénus', c: false }, { t: 'Plutão', c: false }, { t: 'Mercúrio', c: true }] },
+          { q: 'O que é o Sol?', a: [{ t: 'Um cometa', c: false }, { t: 'Um asteroide', c: false }, { t: 'Uma estrela', c: true }, { t: 'Um planeta', c: false }] },
+          { q: 'Qual planeta possui água?', a: [{ t: 'Marte', c: false }, { t: 'Vénus', c: false }, { t: 'Terra', c: true }, { t: 'Júpiter', c: false }] },
+          { q: 'Quanto tempo leva a Terra a girar em torno do Sol?', a: [{ t: '365 dias', c: true }, { t: '24 horas', c: false }, { t: '100 anos', c: false }, { t: '30 anos', c: false }] }
+        ]
+      },
+      matematica: {
+        title: 'Desafio de Matemática', q: [
+          { q: 'Como a matemática surgiu?', a: [{ t: 'Por causa da fome', c: false }, { t: 'Por necessidade de alimentação', c: false }, { t: 'Para saber quantos bens tinha', c: true }, { t: 'Por diversão', c: false }] },
+          { q: 'Quanto é 5+5×5?', a: [{ t: '50', c: false }, { t: '30', c: true }, { t: '1000', c: false }, { t: '-20', c: false }] },
+          { q: 'Qual número é menor que 0?', a: [{ t: '0', c: false }, { t: '12', c: false }, { t: '-1', c: true }, { t: '100', c: false }] },
+          { q: 'Qual é a raiz quadrada de 100?', a: [{ t: '20', c: false }, { t: '100', c: false }, { t: '10', c: true }, { t: '3', c: false }] },
+          { q: 'Quanto é 7×8?', a: [{ t: '54', c: false }, { t: '56', c: true }, { t: '48', c: false }, { t: '64', c: false }] }
+        ]
+      },
+      natureza: {
+        title: 'Desafio de Natureza', q: [
+          { q: 'Qual é o animal mais pequeno?', a: [{ t: 'Tubarão', c: false }, { t: 'Formiga', c: true }, { t: 'Cavalo', c: false }, { t: 'Elefante', c: false }] },
+          { q: 'Qual é a maior floresta do mundo?', a: [{ t: 'Amazónia', c: true }, { t: 'Mayombe', c: false }, { t: 'Floresta do Congo', c: false }, { t: 'Taiga', c: false }] },
+          { q: 'Qual é a montanha mais alta?', a: [{ t: 'Monte Everest', c: true }, { t: 'Kilimanjaro', c: false }, { t: 'K2', c: false }, { t: 'Serra da Leba', c: false }] },
+          { q: 'Ingrediente para fazer fuba de milho?', a: [{ t: 'Batata', c: false }, { t: 'Banana', c: false }, { t: 'Milho', c: true }, { t: 'Mandioca', c: false }] }
+        ]
+      },
+      tecnologia: {
+        title: 'Desafio de Tecnologia', q: [
+          { q: 'O que é o computador?', a: [{ t: 'Máquina que casca ginguba', c: false }, { t: 'Máquina que cozinha funge', c: false }, { t: 'Máquina que processa dados', c: true }, { t: 'Máquina que estuda peixes', c: false }] },
+          { q: 'Em quantas partes está dividido o computador?', a: [{ t: '3 partes', c: false }, { t: '10 partes', c: false }, { t: '2 partes', c: true }, { t: '4 partes', c: false }] },
+          { q: 'Quais são as partes do computador?', a: [{ t: 'Hardware e autower', c: false }, { t: 'Hardware e software', c: true }, { t: 'Mouse e teclado', c: false }, { t: 'Gabinete e monitor', c: false }] },
+          { q: 'Cabo dos dispositivos Apple?', a: [{ t: 'Android tipo A', c: false }, { t: 'Micro USB tipo C', c: false }, { t: 'Cabo Lightning', c: true }, { t: 'USB tipo B', c: false }] },
+          { q: 'Site mais apropriado para crianças?', a: [{ t: 'Facebook', c: false }, { t: 'Kiddle', c: true }, { t: 'Instagram', c: false }, { t: 'TikTok', c: false }] },
+          { q: 'Primeira máquina de calcular?', a: [{ t: 'Computadores pessoais', c: false }, { t: 'Ábaco', c: true }, { t: 'Máquina analítica', c: false }, { t: 'ENIAC', c: false }] }
+        ]
+      }
+    };
+
+    /* ── QUIZ ENGINE ── */
+    let quizQuestions = [], quizIdx = 0, quizScore = 0, quizCategory = '';
+    function openQuiz(cat) {
+      quizCategory = cat;
+      const data = QUIZ_DATA[cat];
+      quizQuestions = data.q;
+      document.getElementById('quiz-h1').textContent = data.title;
+      document.getElementById('quiz-title-bar').textContent = data.title.toUpperCase();
+      quizIdx = 0; quizScore = 0;
+      document.getElementById('next-btn').innerHTML = 'Próximo';
+      document.getElementById('next-btn').onclick = null;
+      showScreen('screen-quiz');
+      quizShow();
+    }
+    function quizShow() {
+      const nb = document.getElementById('next-btn');
+      nb.classList.add('hide');
+      const ab = document.getElementById('answer-buttons');
+      while (ab.firstChild) ab.removeChild(ab.firstChild);
+      const q = quizQuestions[quizIdx];
+      document.getElementById('q-question').innerHTML = (quizIdx + 1) + '. ' + q.q;
+      q.a.forEach(ans => {
+        const btn = document.createElement('button');
+        btn.innerHTML = ans.t;
+        if (ans.c) btn.dataset.correct = 'true';
+        btn.addEventListener('click', quizSelect);
+        ab.appendChild(btn);
+      });
+    }
+    function quizSelect(e) {
+      const sel = e.target;
+      const isCorrect = sel.dataset.correct === 'true';
+      if (isCorrect) { sel.classList.add('correct'); quizScore++; }
+      else sel.classList.add('wrong');
+      Array.from(document.getElementById('answer-buttons').children).forEach(b => {
+        if (b.dataset.correct === 'true') b.classList.add('correct');
+        b.disabled = true;
+      });
+      const nb = document.getElementById('next-btn');
+      nb.classList.remove('hide');
+      nb.onclick = quizNext;
+    }
+    function quizNext() {
+      quizIdx++;
+      if (quizIdx < quizQuestions.length) quizShow();
+      else quizEnd();
+    }
+    function quizEnd() {
+      const ab = document.getElementById('answer-buttons');
+      while (ab.firstChild) ab.removeChild(ab.firstChild);
+      const won = quizScore >= Math.ceil(quizQuestions.length / 2);
+      document.getElementById('q-question').innerHTML =
+        `Acertaste <strong style="color:var(--cyan)">${quizScore}</strong> de ${quizQuestions.length} perguntas!<br>` +
+        (won ? '<strong style="color:var(--green)">Você venceu! 🏆</strong>' : '<strong style="color:var(--red)">Você perdeu. Tenta novamente!</strong>');
+      const xpGained = quizScore * 10;
+      if (xpGained > 0) { addXP(xpGained); showToast('+' + xpGained + ' XP ganhos!'); }
+      const nb = document.getElementById('next-btn');
+      nb.classList.remove('hide');
+      nb.innerHTML = won ? 'Jogar Outro Quiz' : 'Jogar Novamente';
+      nb.onclick = () => { if (won) goBack(); else openQuiz(quizCategory); };
+    }
+
+    /* ── MENTAL MATH ── */
+    let mmInterval = null, mmActive = false, mmAnswer = 0, mmScore = 0, mmTime = 30;
+    function initMath() {
+      clearInterval(mmInterval);
+      mmScore = 0; mmTime = 30; mmActive = true;
+      document.getElementById('mm-score').textContent = 0;
+      document.getElementById('mm-timer').textContent = 30;
+      document.getElementById('mm-feedback').textContent = '';
+      document.getElementById('mm-feedback').style.color = '';
+      document.getElementById('mm-answer').value = '';
+      document.getElementById('mm-answer').disabled = false;
+      document.getElementById('mm-restart-btn').style.display = 'none';
+      mmGenerate();
+      mmInterval = setInterval(() => {
+        mmTime--;
+        document.getElementById('mm-timer').textContent = mmTime;
+        if (mmTime <= 0) {
+          clearInterval(mmInterval); mmActive = false;
+          document.getElementById('mm-question').textContent = 'FIM';
+          document.getElementById('mm-answer').disabled = true;
+          document.getElementById('mm-feedback').textContent = 'Score Final: ' + mmScore;
+          document.getElementById('mm-feedback').style.color = 'var(--gold)';
+          document.getElementById('mm-restart-btn').style.display = 'block';
+          if (mmScore > 0) addXP(Math.floor(mmScore / 10));
+        }
+      }, 1000);
+      setTimeout(() => document.getElementById('mm-answer').focus(), 300);
+    }
+    function mmGenerate() {
+      const n1 = Math.floor(Math.random() * 12) + 1;
+      const n2 = Math.floor(Math.random() * 12) + 1;
+      const ops = ['+', '-', '*'];
+      const op = ops[Math.floor(Math.random() * 3)];
+      if (op === '+') mmAnswer = n1 + n2;
+      if (op === '-') mmAnswer = n1 - n2;
+      if (op === '*') mmAnswer = n1 * n2;
+      document.getElementById('mm-question').textContent = `${n1} ${op === '*' ? '×' : op} ${n2}`;
+    }
+    function stopMath() { clearInterval(mmInterval); mmActive = false; }
+    document.getElementById('mm-answer').addEventListener('input', function () {
+      if (!mmActive) return;
+      if (parseInt(this.value) === mmAnswer) {
+        mmScore += 10;
+        document.getElementById('mm-score').textContent = mmScore;
+        this.value = '';
+        document.getElementById('mm-feedback').textContent = '✓ Correto!';
+        document.getElementById('mm-feedback').style.color = 'var(--cyan)';
+        mmGenerate();
+      }
+    });
+
+    /* ── CAÇA-PALAVRAS ── */
+    let cacaTimer = null, cacaSecs = 0, cacaMouseDown = false, cacaSelected = [], cacaFound = 0, cacaMatrix = [];
+    const CACA_WORDS = ["CFTU", "HTML", "LINUX", "CSS", "UIGE", "ANGOLA", "ESCOLA"];
+    const CACA_SIZE = 12;
+    function initCaca() {
+      stopCaca();
+      cacaSecs = 0; cacaFound = 0; cacaSelected = []; cacaMouseDown = false;
+      const grid = document.getElementById('caca-grid');
+      grid.innerHTML = '';
+      document.getElementById('caca-words-ul').innerHTML = '';
+      document.getElementById('caca-timer').textContent = 'TEMPO: 00:00';
+      cacaMatrix = Array(CACA_SIZE).fill(null).map(() => Array(CACA_SIZE).fill(''));
+      CACA_WORDS.forEach(word => {
+        let placed = false, attempts = 0;
+        while (!placed && attempts < 200) {
+          const dir = Math.random() > .5 ? 'H' : 'V';
+          const row = Math.floor(Math.random() * CACA_SIZE);
+          const col = Math.floor(Math.random() * CACA_SIZE);
+          if (cacaCanPlace(word, row, col, dir)) {
+            for (let i = 0; i < word.length; i++) {
+              if (dir === 'H') cacaMatrix[row][col + i] = word[i];
+              else cacaMatrix[row + i][col] = word[i];
+            }
+            placed = true;
+          }
+          attempts++;
+        }
+      });
+      for (let r = 0; r < CACA_SIZE; r++)for (let c = 0; c < CACA_SIZE; c++)
+        if (!cacaMatrix[r][c]) cacaMatrix[r][c] = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+      grid.style.gridTemplateColumns = `repeat(${CACA_SIZE},1fr)`;
+      cacaMatrix.forEach((row, r) => row.forEach((ch, c) => {
+        const cell = document.createElement('div');
+        cell.className = 'cell'; cell.textContent = ch;
+        cell.dataset.r = r; cell.dataset.c = c;
+        cell.onmousedown = () => { cacaMouseDown = true; cacaSelectCell(cell); };
+        cell.onmouseenter = () => { if (cacaMouseDown) cacaSelectCell(cell); };
+        cell.addEventListener('touchstart', (e) => { cacaMouseDown = true; cacaSelectCell(cell); e.preventDefault(); }, { passive: false });
+        cell.addEventListener('touchmove', (e) => {
+          const t = e.touches[0];
+          const el = document.elementFromPoint(t.clientX, t.clientY);
+          if (el && el.classList.contains('cell')) cacaSelectCell(el);
+          e.preventDefault();
+        }, { passive: false });
+        grid.appendChild(cell);
+      }));
+      const ul = document.getElementById('caca-words-ul');
+      CACA_WORDS.forEach(w => {
+        const li = document.createElement('li'); li.id = 'cw-' + w; li.textContent = w; ul.appendChild(li);
+      });
+      window.onmouseup = () => { if (!cacaMouseDown) return; cacaMouseDown = false; cacaCheck(); cacaClear(); };
+      window.addEventListener('touchend', cacaTouchEnd, { passive: false });
+      cacaTimer = setInterval(() => {
+        cacaSecs++;
+        const m = Math.floor(cacaSecs / 60).toString().padStart(2, '0');
+        const s = (cacaSecs % 60).toString().padStart(2, '0');
+        document.getElementById('caca-timer').textContent = `TEMPO: ${m}:${s}`;
+      }, 1000);
+    }
+    function cacaTouchEnd(e) { if (!cacaMouseDown) return; cacaMouseDown = false; cacaCheck(); cacaClear(); e.preventDefault(); }
+    function stopCaca() { clearInterval(cacaTimer); cacaTimer = null; window.removeEventListener('touchend', cacaTouchEnd); }
+    function cacaCanPlace(word, r, c, dir) {
+      if (dir === 'H' && c + word.length > CACA_SIZE) return false;
+      if (dir === 'V' && r + word.length > CACA_SIZE) return false;
+      for (let i = 0; i < word.length; i++) {
+        const ch = dir === 'H' ? cacaMatrix[r][c + i] : cacaMatrix[r + i][c];
+        if (ch && ch !== word[i]) return false;
+      }
+      return true;
+    }
+    function cacaSelectCell(cell) { if (!cacaSelected.includes(cell)) { cell.classList.add('selecting'); cacaSelected.push(cell); } }
+    function cacaClear() { cacaSelected.forEach(c => c.classList.remove('selecting')); cacaSelected = []; }
+    function cacaCheck() {
+      const sel = cacaSelected.map(c => c.textContent).join('');
+      const rev = sel.split('').reverse().join('');
+      const found = CACA_WORDS.find(w => w === sel || w === rev);
+      if (found) {
+        const li = document.getElementById('cw-' + found);
+        if (li && !li.classList.contains('word-found')) {
+          cacaSelected.forEach(c => c.classList.add('found'));
+          li.className = 'word-found';
+          cacaFound++;
+          if (cacaFound === CACA_WORDS.length) {
+            stopCaca(); addXP(50);
+            document.getElementById('caca-modal-emoji').textContent = '🎉';
+            document.getElementById('caca-modal-title').textContent = 'Parabéns!';
+            document.getElementById('caca-modal-text').textContent = `Encontraste todas as palavras em ${document.getElementById('caca-timer').textContent}! +50 XP`;
+            document.getElementById('caca-modal').classList.add('open');
+          }
+        }
+      }
+    }
+
+    /* ══════════════════════════════════════════
+       DIGITAR — COM SUPORTE TOTAL A CELULAR
+    ══════════════════════════════════════════ */
+    const DIG_WORDS = ["COMPUTADOR", "FUNGE", "LUANDA", "PEQUENOS", "WINDOWS", "UIGE", "TERMINAL", "CIENTISTAS", "GAMEPORTAL", "CFTU", "KIDS", "SOFIA", "INTERNET", "MONITOR", "TECLADO", "ANGOLA", "MEMORIA", "SISTEMA", "DIGITAL", "ESCOLA", "CODIGO", "MOUSE", "RATO", "DADO", "REDE"];
+    let digEntities = [], digScore = 0, digLevel = 1, digWordsLevel = 0;
+    let digActive = false, digPaused = false, digSpawnInt = null, digSpeed = 0.4;
+    let digAudioCtx = null, digRAF = null, digActiveEnt = null;
+
+    /* Elemento do input móvel */
+    const digInput = document.getElementById('dig-mobile-input');
+
+    function initDigitar() {
+      stopDigitar();
+      document.getElementById('dig-canvas').innerHTML = '';
+      digEntities = []; digScore = 0; digLevel = 1; digWordsLevel = 0;
+      digActive = true; digPaused = false; digSpeed = 0.4; digActiveEnt = null;
+      document.getElementById('dig-score').textContent = 0;
+      document.getElementById('dig-level').textContent = 1;
+      document.getElementById('dig-words').textContent = '0/6';
+      document.getElementById('dig-speed').textContent = '1.0x';
+      document.getElementById('dig-level-bar').style.width = '0%';
+      document.getElementById('dig-levelup-modal').style.display = 'none';
+      document.getElementById('dig-gameover-modal').style.display = 'none';
+      digInput.value = '';
+      digInput.disabled = false;
+      /* Audio */
+      try { digAudioCtx = new AudioContext(); } catch (e) { }
+      /* Spawn + Loop */
+      digSpawnWord();
+      digSpawnInt = setInterval(() => { if (digActive && !digPaused) digSpawnWord(); }, getSpawnDelay());
+      digLoop();
+      /* Teclado físico */
+      window.addEventListener('keydown', digKeyHandler);
+      /* Foco no input para abrir teclado do celular */
+      setTimeout(() => { try { digInput.focus(); } catch (e) { } }, 200);
+    }
+
+    function stopDigitar() {
+      digActive = false;
+      clearInterval(digSpawnInt); digSpawnInt = null;
+      if (digRAF) { cancelAnimationFrame(digRAF); digRAF = null; }
+      window.removeEventListener('keydown', digKeyHandler);
+      digInput.blur();
+      digInput.disabled = true;
+    }
+
+    function getSpawnDelay() { return Math.max(800, 2400 - (digLevel - 1) * 200); }
+
+    /* ── Input do celular ── */
+    digInput.addEventListener('input', function () {
+      if (!digActive || digPaused) return;
+      try { if (digAudioCtx) digAudioCtx.resume(); } catch (x) { }
+      const val = this.value.toUpperCase();
+      if (!val) return;
+      /* Pega a última letra digitada e limpa o campo */
+      const char = val[val.length - 1];
+      this.value = '';
+      /* Só processa letras A-Z */
+      if (!/^[A-Z]$/.test(char)) return;
+      digProcessChar(char);
+    });
+
+    /* Mantém o foco no input enquanto o jogo está ativo */
+    digInput.addEventListener('blur', function () {
+      if (digActive && !digPaused) {
+        setTimeout(() => { try { digInput.focus(); } catch (e) { } }, 100);
+      }
+    });
+
+    /* ── Teclado físico ── */
+    function digKeyHandler(e) {
+      if (!digActive || digPaused) return;
+      try { if (digAudioCtx) digAudioCtx.resume(); } catch (x) { }
+      const char = e.key.toUpperCase();
+      if (!/^[A-Z]$/.test(char)) return;
+      digProcessChar(char);
+    }
+
+    /* ── Processamento de caractere (compartilhado) ── */
+    function digProcessChar(char) {
+      if (!digActiveEnt)
+        digActiveEnt = digEntities.find(en => en.word[en.typed.length] === char);
+      if (digActiveEnt && digActiveEnt.word[digActiveEnt.typed.length] === char) {
+        digBeep();
+        digActiveEnt.typed += char;
+        digActiveEnt.el.classList.add('active-word');
+        digRender(digActiveEnt);
+        if (digActiveEnt.typed === digActiveEnt.word) digCompleted(digActiveEnt);
+      }
+    }
+
+    /* ── Spawn ── */
+    function digSpawnWord() {
+      if (!digActive || digPaused) return;
+      const word = DIG_WORDS[Math.floor(Math.random() * DIG_WORDS.length)];
+      const div = document.createElement('div'); div.className = 'word-entity';
+      const canvas = document.getElementById('dig-canvas');
+      const ent = { el: div, word, typed: '', x: 20 + Math.random() * (window.innerWidth - 200), y: -50 };
+      div.style.left = ent.x + 'px';
+      digRender(ent);
+      canvas.appendChild(div);
+      digEntities.push(ent);
+    }
+
+    /* ── Render letras ── */
+    function digRender(ent) {
+      let html = '';
+      for (let i = 0; i < ent.word.length; i++) {
+        if (i < ent.typed.length) html += `<span class="char-typed">${ent.word[i]}</span>`;
+        else if (i === ent.typed.length) html += `<span class="char-target">${ent.word[i]}</span>`;
+        else html += `<span class="char-rest">${ent.word[i]}</span>`;
+      }
+      ent.el.innerHTML = html;
+    }
+
+    /* ── Loop ── */
+    function digLoop() {
+      if (!digActive) { return; }
+      const canvas = document.getElementById('dig-canvas');
+      const danger = canvas.clientHeight - 10;
+      if (!digPaused) {
+        for (let i = digEntities.length - 1; i >= 0; i--) {
+          const ent = digEntities[i];
+          ent.y += digSpeed; ent.el.style.top = ent.y + 'px';
+          if (ent.y > danger - 80) ent.el.classList.add('word-danger');
+          else ent.el.classList.remove('word-danger');
+          if (ent.y > danger) { digGameOver(); return; }
+        }
+      }
+      digRAF = requestAnimationFrame(digLoop);
+    }
+
+    /* ── Palavra completa ── */
+    function digCompleted(ent) {
+      const pts = ent.word.length * 10 * digLevel;
+      digScore += pts;
+      document.getElementById('dig-score').textContent = digScore;
+      digExplode();
+      const flash = document.createElement('div');
+      flash.className = 'destroy-flash'; flash.textContent = '+' + pts;
+      flash.style.left = ent.x + 'px'; flash.style.top = Math.max(0, (ent.y - 10)) + 'px';
+      document.getElementById('dig-canvas').appendChild(flash);
+      setTimeout(() => flash.remove(), 900);
+      ent.el.remove();
+      digEntities = digEntities.filter(e => e !== ent);
+      digActiveEnt = null;
+      digWordsLevel++;
+      document.getElementById('dig-words').textContent = `${digWordsLevel}/6`;
+      document.getElementById('dig-level-bar').style.width = `${(digWordsLevel / 6) * 100}%`;
+      if (digWordsLevel >= 6) digLevelUp();
+    }
+
+    /* ── Level Up ── */
+    function digLevelUp() {
+      digPaused = true; clearInterval(digSpawnInt);
+      digEntities.forEach(e => e.el.remove()); digEntities = []; digActiveEnt = null;
+      digLevel++; digWordsLevel = 0; digSpeed = 0.4 + (digLevel - 1) * 0.18;
+      document.getElementById('dig-level').textContent = digLevel;
+      document.getElementById('dig-speed').textContent = (digSpeed / 0.4).toFixed(1) + 'x';
+      document.getElementById('dig-words').textContent = '0/6';
+      document.getElementById('dig-level-bar').style.width = '0%';
+      document.getElementById('lu-level-text').textContent = 'NÍVEL ' + digLevel;
+      document.getElementById('lu-speed-text').textContent = 'Velocidade: ' + (digSpeed / 0.4).toFixed(1) + 'x — Prepara-te!';
+      const modal = document.getElementById('dig-levelup-modal');
+      modal.style.display = 'flex';
+      const bar = document.getElementById('dig-countdown-bar');
+      bar.style.transition = 'none'; bar.style.width = '100%';
+      setTimeout(() => { bar.style.transition = 'width 3000ms linear'; bar.style.width = '0%'; }, 50);
+      setTimeout(() => {
+        modal.style.display = 'none'; digPaused = false;
+        clearInterval(digSpawnInt);
+        digSpawnInt = setInterval(() => { if (digActive && !digPaused) digSpawnWord(); }, getSpawnDelay());
+        digSpawnWord();
+        try { digInput.focus(); } catch (e) { }
+      }, 3000);
+    }
+
+    /* ── Game Over ── */
+    function digGameOver() {
+      digActive = false; clearInterval(digSpawnInt);
+      window.removeEventListener('keydown', digKeyHandler);
+      digBoom();
+      document.getElementById('go-score-text').textContent = 'SCORE: ' + digScore;
+      document.getElementById('go-level-text').textContent = 'Chegaste ao Nível ' + digLevel;
+      document.getElementById('dig-gameover-modal').style.display = 'flex';
+      if (digScore > 0) addXP(Math.floor(digScore / 100));
+      digInput.disabled = true;
+      digInput.blur();
+    }
+
+    /* ── Audio ── */
+    function digBeep() {
+      if (!digAudioCtx) return;
+      try {
+        const o = digAudioCtx.createOscillator(), g = digAudioCtx.createGain();
+        o.connect(g); g.connect(digAudioCtx.destination);
+        o.type = 'square';
+        o.frequency.setValueAtTime(450 + Math.random() * 350, digAudioCtx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(120, digAudioCtx.currentTime + .07);
+        g.gain.setValueAtTime(.18, digAudioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(.001, digAudioCtx.currentTime + .07);
+        o.start(); o.stop(digAudioCtx.currentTime + .08);
+      } catch (e) { }
+    }
+    function digExplode() {
+      if (!digAudioCtx) return;
+      try {
+        [0, .06, .12].forEach(t => {
+          const o = digAudioCtx.createOscillator(), g = digAudioCtx.createGain();
+          o.connect(g); g.connect(digAudioCtx.destination);
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(800 - t * 600, digAudioCtx.currentTime + t);
+          o.frequency.exponentialRampToValueAtTime(100, digAudioCtx.currentTime + t + .1);
+          g.gain.setValueAtTime(.25, digAudioCtx.currentTime + t);
+          g.gain.exponentialRampToValueAtTime(.001, digAudioCtx.currentTime + t + .12);
+          o.start(digAudioCtx.currentTime + t); o.stop(digAudioCtx.currentTime + t + .14);
+        });
+      } catch (e) { }
+    }
+    function digBoom() {
+      if (!digAudioCtx) return;
+      try {
+        [0, .18, .36].forEach((t, i) => {
+          const o = digAudioCtx.createOscillator(), g = digAudioCtx.createGain();
+          o.connect(g); g.connect(digAudioCtx.destination);
+          o.type = 'sawtooth';
+          const notes = [440, 330, 220];
+          o.frequency.setValueAtTime(notes[i], digAudioCtx.currentTime + t);
+          o.frequency.linearRampToValueAtTime(notes[i] * .7, digAudioCtx.currentTime + t + .3);
+          g.gain.setValueAtTime(.25, digAudioCtx.currentTime + t);
+          g.gain.exponentialRampToValueAtTime(.001, digAudioCtx.currentTime + t + .35);
+          o.start(digAudioCtx.currentTime + t); o.stop(digAudioCtx.currentTime + t + .38);
+        });
+      } catch (e) { }
+    }
+  </script>
+  <script>
+    // Recupera os dados salvos ou inicia novos
+    let userData = JSON.parse(localStorage.getItem('gp_user')) || { xp: 0, level: 1, gameLevel: 1 };
+
+    // Função para salvar os dados no navegador sempre que algo mudar
+    function save() {
+      localStorage.setItem('gp_user', JSON.stringify(userData));
+    }
+    function addXP(amt) {
+      userData.xp += amt;
+
+      // Cálculo para subir de nível: Nível 1 precisa de 100, Nível 2 de 200, etc.
+      if (userData.xp >= userData.level * 100) {
+        userData.xp -= userData.level * 100; // Reseta o XP mantendo a sobra
+        userData.level++;
+        showToast("NÍVEL SUBIU! " + userData.level); // Feedback visual
+      }
+
+      save();      // Salva no LocalStorage
+      renderUI();  // Atualiza as barras e textos na tela
+    }
+
+    // ── CONFIGURAÇÕES INICIAIS ──
+    let userData = {
+      xp: 0,
+      level: 1,
+      totalXp: 0
+    };
+
+    // Tenta carregar dados salvos
+    const savedData = localStorage.getItem('gameportal_data');
+    if (savedData) {
+      userData = JSON.parse(savedData);
+    }
+
+    // ── FUNÇÃO PARA ADICIONAR XP ──
+    function addXP(amount) {
+      userData.xp += amount;
+      userData.totalXp += amount;
+
+      // Cálculo de XP necessário: Nível atual * 100
+      // Ex: Lv1 precisa de 100, Lv2 precisa de 200...
+      let xpNeeded = userData.level * 100;
+
+      // Lógica de Level Up
+      while (userData.xp >= xpNeeded) {
+        userData.xp -= xpNeeded; // Tira o XP usado para subir
+        userData.level++;        // Sobe o nível
+        xpNeeded = userData.level * 100; // Atualiza próximo alvo
+
+        showToast(`🚀 LEVEL UP! VOCÊ ESTÁ NO NÍVEL ${userData.level}`);
+        triggerLevelEffect(); // Efeito visual opcional
+      }
+
+      saveData();
+      renderUI();
+    }
+
+    // ── ATUALIZAR A INTERFACE ──
+    function renderUI() {
+      const xpNeeded = userData.level * 100;
+      const percentage = (userData.xp / xpNeeded) * 100;
+
+      // Atualiza Barra de XP
+      const fill = document.getElementById('xp-fill');
+      if (fill) fill.style.width = `${percentage}%`;
+
+      // Atualiza Textos
+      if (document.getElementById('xp-level-text')) {
+        document.getElementById('xp-level-text').innerText = `NÍVEL ${userData.level}`;
+      }
+      if (document.getElementById('xp-nums')) {
+        document.getElementById('xp-nums').innerText = `${userData.xp} / ${xpNeeded} XP`;
+      }
+
+      // Atualiza os Pontinhos (Level Dots)
+      renderDots();
+    }
+
+    // ── SALVAR NO NAVEGADOR ──
+    function saveData() {
+      localStorage.setItem('gameportal_data', JSON.stringify(userData));
+    }
+
+    // ── PONTINHOS DE PROGRESSO ──
+    function renderDots() {
+      const container = document.getElementById('level-dots');
+      if (!container) return;
+
+      container.innerHTML = '';
+      // Mostra progresso visual de 1 a 10 níveis
+      for (let i = 1; i <= 10; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'level-dot';
+        if (i < userData.level) dot.classList.add('completed');
+        if (i === userData.level) dot.classList.add('current');
+        container.appendChild(dot);
+      }
+    }
+
+    // Iniciar ao carregar a página
+    window.onload = () => {
+      initStars(); // Sua função de estrelas
+      renderUI();
+    };
+  </script>
+</body>
+
+</html>
